@@ -1,0 +1,164 @@
+/* Variáveis para o Tema Claro (Padrão) */
+:root {
+    --bg-principal: #f4f6f9;
+    --bg-card: #ffffff;
+    --cor-principal: #183C63;
+    --cor-secundaria: #e07a5f; /* Cor de destaque para o botão */
+    --cor-texto: #333333;
+    --cor-texto-suave: #666666;
+    --sombra-card: rgba(0, 0, 0, 0.15);
+    --sombra-card-hover: rgba(0, 0, 0, 0.3);
+    --cor-botao: #183C63;
+    --cor-botao-texto: #ffffff;
+}
+
+/* Redefinição de Variáveis para o Tema Escuro */
+body.tema-escuro {
+    --bg-principal: #121212;
+    --bg-card: #1e1e1e;
+    --cor-principal: #90caf9;
+    --cor-secundaria: #ffb74d; /* Destaque no modo escuro */
+    --cor-texto: #e0e0e0;
+    --cor-texto-suave: #aaaaaa;
+    /* Sombras azuladas/claras para o tema escuro manter profundidade */
+    --sombra-card: rgba(144, 202, 249, 0.15);
+    --sombra-card-hover: rgba(144, 202, 249, 0.35);
+    --cor-botao: #333333;
+    --cor-botao-texto: #ffffff;
+}
+
+/* Efeito de transição suave aplicado globalmente */
+* {
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-principal);
+    color: var(--cor-texto);
+    max-width: 100vw;
+}
+
+header {
+    background-color: var(--bg-card);
+    text-align: center;
+    padding: 24px;
+    border-bottom: 2px solid var(--cor-principal);
+}
+
+header h1 {
+    color: var(--cor-principal);
+    margin: 0 0 8px 0;
+}
+
+.btn-tema-escuro {
+    margin-top: 12px;
+    padding: 8px 16px;
+    background-color: var(--cor-botao);
+    color: var(--cor-botao-texto);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Estilo específico para o botão quando o tema escuro estiver ativo */
+.tema-escuro .btn-tema-escuro {
+    background-color: var(--cor-secundaria);
+    color: #121212;
+}
+
+main {
+    display: flex;
+    flex-direction: column; /* Organiza os cards largos um embaixo do outro */
+    padding: 20px;
+    gap: 24px;
+    max-width: 900px; /* Centraliza a coluna principal do blog */
+    margin: 0 auto;
+}
+
+/* DESAFIO: Cards de postagem horizontais (largura total) */
+article {
+    display: flex;
+    flex-direction: row; /* Elementos em linha: imagem na esquerda, textos na direita */
+    align-items: center; /* Alinhamento central padrão dos elementos */
+    background-color: var(--bg-card);
+    padding: 24px;
+    border-radius: 8px;
+    gap: 24px;
+    box-shadow: 0 2px 6px var(--sombra-card);
+    
+    /* DESAFIO: Card ocupa 100% da largura da página */
+    flex: 1 1 100%;
+}
+
+/* DESAFIO: Efeito hover para escala e sombra */
+article:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 15px var(--sombra-card-hover);
+}
+
+/* DESAFIO: align-self para alinhar a imagem no topo, quebrando o padrão central */
+.card-img {
+    width: 220px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 6px;
+    align-self: flex-start; /* Desvia do alinhamento center definido no article */
+}
+
+/* Container para empilhar verticalmente os textos dentro do card horizontal */
+.card-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    flex: 1;
+}
+
+.card-info h2 {
+    color: var(--cor-principal);
+    font-size: 1.4rem;
+    margin: 0 0 8px 0;
+}
+
+.author {
+    font-size: 0.85rem;
+    color: var(--cor-texto-suave);
+    margin-bottom: 12px;
+}
+
+.content {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 0.9rem;
+    color: var(--cor-texto-suave);
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--cor-principal);
+    margin-top: 40px;
+}
+
+/* Responsividade simples para telas pequenas */
+@media (max-width: 600px) {
+    article {
+        flex-direction: column; /* Volta a ser coluna em celulares */
+        text-align: center;
+    }
+    .card-img {
+        width: 100%;
+        height: 180px;
+        align-self: center; /* Reseta o alinhamento no celular */
+    }
+    .card-info {
+        align-items: center;
+        text-align: center;
+    }
+}
